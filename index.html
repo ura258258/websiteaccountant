@@ -3,227 +3,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ивана Васильевна — аудитор | Бухгалтерские услуги для юридических лиц</title>
-<meta name="description" content="Аудит, налоговое сопровождение и постановка учёта для юридических организаций. Опытный бухгалтер — Ивана Васильевна.">
+<title>Ивана Васильевна — бухгалтер для юристов. Порядок в цифрах, порядок в делах</title>
 <style>
   :root{
-    --dark:#0e1b2c;          /* тёмно-синий */
-    --dark2:#16273d;
-    --steel:#5a6673;         /* серый */
-    --light:#eef1f4;         /* светло-серый фон */
+    --navy:#1b2a4a;
+    --navy-dark:#12203a;
+    --graphite:#3a4150;
+    --gray:#8a9099;
+    --light:#f2f3f5;
     --white:#ffffff;
-    --accent:#7c93ad;        /* приглушённый серо-синий */
-    --line:#d7dde4;
+    --accent-line:#5b7194;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Georgia','Times New Roman',serif;color:var(--dark);background:var(--light);line-height:1.6}
-  h1,h2,h3{font-family:'Georgia',serif;letter-spacing:.5px}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--graphite);
+    background:var(--light);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:Georgia,serif;color:var(--navy);}
+  a{text-decoration:none;color:inherit;}
 
-  /* ---------- шапка ---------- */
-  header{background:var(--dark);color:var(--white);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--accent)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{font-size:20px;font-weight:bold;color:var(--white)}
-  .logo span{color:var(--accent)}
-  nav a{color:#c3ccd6;text-decoration:none;margin-left:32px;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;font-family:'Helvetica',Arial,sans-serif;transition:color .2s}
-  nav a:hover{color:var(--white)}
+  header{
+    background:var(--navy-dark);
+    color:var(--white);
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+    border-bottom:2px solid var(--accent-line);
+  }
+  .logo{font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;}
+  .logo span{color:#aebdd6;font-weight:normal;}
+  nav a{
+    color:#c8cfd9;margin-left:28px;font-size:.95rem;
+    letter-spacing:.04em;transition:color .2s;
+  }
+  nav a:hover{color:var(--white);}
 
-  /* ---------- главная ---------- */
-  .hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 60%,#22374f 100%);color:var(--white);padding:110px 0 120px;text-align:center;position:relative}
-  .hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent)}
-  .hero h1{font-size:44px;max-width:800px;margin:0 auto 24px;font-weight:normal}
-  .hero h1 b{font-weight:bold;color:var(--accent)}
-  .hero p{max-width:640px;margin:0 auto 40px;color:#aab7c4;font-size:18px}
-  .btn{display:inline-block;padding:15px 44px;background:var(--accent);color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:2px;font-family:Arial,sans-serif;font-size:14px;transition:background .2s;border:1px solid transparent}
-  .btn:hover{background:var(--dark2);border-color:var(--accent)}
-  .btn.ghost{background:transparent;border:1px solid var(--accent);margin-left:14px}
-  .btn.ghost:hover{background:var(--accent)}
+  .hero{
+    background:linear-gradient(160deg,var(--navy-dark) 0%,var(--navy) 60%,#2c3f66 100%);
+    color:var(--white);
+    padding:90px 8% 100px;
+    position:relative;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;bottom:0;left:0;right:0;height:6px;
+    background:var(--accent-line);
+  }
+  .hero .kicker{
+    display:inline-block;
+    border:1px solid var(--accent-line);
+    color:#aebdd6;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;
+    padding:6px 14px;margin-bottom:28px;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:2.6rem;
+    line-height:1.25;
+    max-width:820px;
+    margin-bottom:22px;
+  }
+  .hero p.lead{
+    max-width:640px;
+    color:#c8cfd9;
+    font-size:1.1rem;
+    margin-bottom:38px;
+  }
+  .btn{
+    display:inline-block;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:15px 38px;
+    transition:all .25s;
+  }
+  .btn-primary{background:var(--white);color:var(--navy);}
+  .btn-primary:hover{background:#d9e0ea;}
+  .btn-outline{border:1px solid #7d8cab;color:var(--white);margin-left:14px;}
+  .btn-outline:hover{background:rgba(255,255,255,.08);}
 
-  /* ---------- секции ---------- */
-  section{padding:80px 0}
-  section.alt{background:var(--white)}
-  .sec-title{text-align:center;font-size:32px;margin-bottom:14px;color:var(--dark)}
-  .sec-sub{text-align:center;color:var(--steel);max-width:620px;margin:0 auto 52px;font-size:16px}
-  .sec-title::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin:16px auto 0}
+  section{padding:80px 8%;}
+  .section-label{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gray);
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:1.9rem;
+    margin-bottom:14px;
+  }
+  .rule{
+    width:56px;height:3px;background:var(--accent-line);
+    margin-bottom:36px;
+  }
 
-  /* ---------- услуги ---------- */
-  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .card{background:var(--light);border:1px solid var(--line);padding:34px 28px;transition:border-color .2s}
-  .card:hover{border-color:var(--accent)}
-  .card.main{grid-column:1 / -1;background:var(--dark);color:var(--white);border:none;padding:44px 40px}
-  .card.main h3{color:var(--white);font-size:24px}
-  .card.main p{color:#aab7c4}
-  .card .tag{display:inline-block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:4px 12px;margin-bottom:16px}
-  .card h3{font-size:20px;margin-bottom:12px}
-  .card p{color:var(--steel);font-size:15px}
-  .card ul{margin-top:14px;list-style:none}
-  .card ul li{padding-left:20px;position:relative;color:var(--steel);font-size:15px;margin-bottom:6px}
-  .card ul li::before{content:"—";position:absolute;left:0;color:var(--accent)}
-  .card.main ul li{color:#aab7c4}
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1px;
+    background:#dcdfe4;
+    border:1px solid #dcdfe4;
+  }
+  .service{
+    background:var(--white);
+    padding:34px 30px;
+  }
+  .service h3{font-size:1.05rem;margin-bottom:10px;}
+  .service p{font-size:.95rem;}
+  .service .num{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.8rem;color:var(--accent-line);
+    letter-spacing:.15em;margin-bottom:14px;display:block;
+  }
 
-  /* ---------- отзывы ---------- */
-  .reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-  .review{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--accent);padding:30px}
-  .review blockquote{font-style:italic;color:var(--dark2);font-size:16px;margin-bottom:18px}
-  .review .who{font-family:Arial,sans-serif;font-size:13px;color:var(--steel);text-transform:uppercase;letter-spacing:1px}
-  .review .who b{display:block;color:var(--dark);font-size:14px;margin-bottom:2px}
-  .stars{color:var(--accent);letter-spacing:3px;margin-bottom:12px}
+  .about{background:var(--navy);color:#c8cfd9;}
+  .about h2,.about h3{color:var(--white);}
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start;
+  }
+  .about p{margin-bottom:16px;}
+  .facts{list-style:none;}
+  .facts li{
+    padding:16px 0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;gap:20px;
+  }
+  .facts .fact-num{
+    color:var(--white);font-size:1.5rem;white-space:nowrap;
+  }
 
-  /* ---------- контакты ---------- */
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .c-box{background:var(--white);border:1px solid var(--line);padding:34px 28px;text-align:center}
-  .c-box h3{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--steel);font-family:Arial,sans-serif;margin-bottom:14px}
-  .c-box p{font-size:18px;color:var(--dark)}
-  .c-box p a{color:var(--dark);text-decoration:none;border-bottom:1px solid var(--accent)}
-  .c-box small{display:block;color:var(--steel);font-size:13px;margin-top:8px}
-  .contact-cta{text-align:center;margin-top:44px;color:var(--steel)}
+  .reasons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:36px;
+  }
+  .reason h3{font-size:1.05rem;margin-bottom:8px;}
+  .reason p{font-size:.95rem;}
 
-  /* ---------- подвал ---------- */
-  footer{background:var(--dark);color:#8fa0b3;text-align:center;padding:34px 0;font-family:Arial,sans-serif;font-size:13px}
-  footer .logo{margin-bottom:8px;display:inline-block}
+  .quote{
+    background:var(--white);
+    border-left:3px solid var(--accent-line);
+    padding:26px 30px;
+    margin-bottom:22px;
+  }
+  .quote p{font-style:italic;margin-bottom:10px;}
+  .quote .author{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.8rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--gray);
+  }
 
-  @media(max-width:860px){
-    .services,.contact-grid{grid-template-columns:1fr}
-    .reviews{grid-template-columns:1fr}
-    .hero h1{font-size:32px}
-    nav a{margin-left:16px;font-size:12px}
-    .btn.ghost{margin-left:0;margin-top:12px}
+  .contact{background:var(--navy-dark);color:#c8cfd9;}
+  .contact h2{color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+  .contact-item strong{
+    display:block;color:var(--white);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .contact-item a{
+    color:var(--white);
+    border-bottom:1px solid var(--accent-line);
+    transition:color .2s;
+  }
+  .contact-item a:hover{color:#aebdd6;}
+  form input,form textarea{
+    width:100%;
+    background:transparent;
+    border:1px solid #56627e;
+    color:var(--white);
+    padding:13px 16px;
+    margin-bottom:16px;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.95rem;
+  }
+  form input::placeholder,form textarea::placeholder{color:#7d8cab;}
+  form input:focus,form textarea:focus{outline:none;border-color:var(--accent-line);}
+  form button{
+    background:var(--accent-line);
+    color:var(--white);
+    border:none;
+    padding:15px 40px;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+    cursor:pointer;
+    transition:background .25s;
+  }
+  form button:hover{background:#6d84a8;}
+  .form-note{font-size:.78rem;color:#7d8cab;margin-top:10px;}
+
+  footer{
+    background:var(--navy-dark);
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#7d8cab;
+    text-align:center;
+    padding:26px 8%;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.8rem;
+  }
+
+  @media(max-width:820px){
+    .hero h1{font-size:1.9rem;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    nav a{margin-left:16px;}
+    section{padding:60px 6%;}
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
-    <div class="logo">Ивана <span>Васильевна</span></div>
-    <nav>
-      <a href="#home">Главная</a>
-      <a href="#services">Услуги</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-  </div>
+  <div class="logo">Ивана Васильевна <span>· бухгалтер</span></div>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#about">Обо мне</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact">Контакты</a>
+  </nav>
 </header>
 
-<!-- ГЛАВНАЯ -->
-<section class="hero" id="home">
-  <div class="wrap">
-    <h1>Бухгалтер, который <b>работает на вашу компанию</b></h1>
-    <p>Аудит, налоговое сопровождение и постановка учёта для юридических организаций.
-       Точность, конфиденциальность и знание практики проверок — то, за что ко мне возвращаются.</p>
-    <a href="#contacts" class="btn">Связаться</a>
-    <a href="#services" class="btn ghost">Услуги</a>
-  </div>
-</section>
+<div class="hero">
+  <span class="kicker">Бухгалтерское сопровождение</span>
+  <h1>Веду учёт так, чтобы юристам не приходилось думать о цифрах — только о делах.</h1>
+  <p class="lead">
+    Более 20 лет практики в бухгалтерии. Специализируюсь на сопровождении юридических
+    практик и частнопрактикующих юристов: знаю их специфику, сроки и требования.
+    Порядок в документах, ноль штрафов, ясная отчётность.
+  </p>
+  <a href="#contact" class="btn btn-primary">Обсудить задачи</a>
+  <a href="#reviews" class="btn btn-outline">Отзывы клиентов</a>
+</div>
 
-<!-- УСЛУГИ -->
-<section class="alt" id="services">
-  <div class="wrap">
-    <h2 class="sec-title">Услуги</h2>
-    <p class="sec-sub">Работаю с юридическими лицами любого масштаба — от новых организаций до компаний с постоянными проверками.</p>
-    <div class="services">
-
-      <div class="card main">
-        <span class="tag">Главная услуга</span>
-        <h3>Аудит</h3>
-        <p>Полная проверка бухгалтерской и налоговой отчётности вашей организации: нахожу ошибки до того, как их найдут проверяющие органы.</p>
-        <ul>
-          <li>Обязательный и инициативный аудит по 307-ФЗ</li>
-          <li>Проверка отчётности перед сдачей и перед сделкой</li>
-          <li>Анализ рисков и подготовка к налоговой проверке</li>
-          <li>Письменное заключение с рекомендациями</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Налоговое сопровождение</h3>
-        <p>Регулярный контроль налогов компании, расчёт платежей и своевременная сдача деклараций.</p>
-        <ul><li>Расчёт налогов</li><li>Декларации в срок</li><li>Консультации по льготам</li></ul>
-      </div>
-
-      <div class="card">
-        <h3>Постановка учёта</h3>
-        <p>Выстраиваю учёт «с нуля» или навожу порядок в существующем: учётная политика, документооборот, отчётность.</p>
-        <ul><li>Учётная политика</li><li>Первичные документы</li><li>Регламент сдачи отчётности</li></ul>
-      </div>
-
-      <div class="card">
-        <h3>Сопровождение проверок</h3>
-        <p>Готовлю компанию к запросам ФНС, помогаю составить ответы и representaцию позиции организации.</p>
-        <ul><li>Подготовка документов</li><li>Ответы на требования</li><li>Оценка рисков доначислений</li></ul>
-      </div>
-
+<section id="services">
+  <div class="section-label">Услуги</div>
+  <h2 class="section-title">Полный цикл бухгалтерской работы</h2>
+  <div class="rule"></div>
+  <div class="services-grid">
+    <div class="service">
+      <span class="num">01</span>
+      <h3>Бухгалтерский и налоговый учёт</h3>
+      <p>Ведение учёта «под ключ»: первичная документация, проводки, регистры. Вы передаёте мне бухгалтерию — и забываете о ней до результатов.</p>
+    </div>
+    <div class="service">
+      <span class="num">02</span>
+      <h3>Отчётность и сроки</h3>
+      <p>Сдача отчётности в ИФНС, СФР и Росстат точно в срок. Календарь обязательств веду я — вы о нём даже не вспоминаете.</p>
+    </div>
+    <div class="service">
+      <span class="num">03</span>
+      <h3>Учёт для юристов и адвокатов</h3>
+      <p>Специализированное сопровождение: гонорары, соглашения об оказании юруслуг, средства доверителей — всё отражается корректно и без вопросов.</p>
+    </div>
+    <div class="service">
+      <span class="num">04</span>
+      <h3>Оптимизация и снижение рисков</h3>
+      <p>Проверяю учёт до того, как это сделает инспекция. Нахожу ошибки, снижаю налоговые риски, готовлю компанию к проверкам.</p>
+    </div>
+    <div class="service">
+      <span class="num">05</span>
+      <h3>Восстановление учёта</h3>
+      <p>Если учёт запущен — восстанавливаю его за прошедший период и привожу документацию в порядок, с которым не стыдно на любую проверку.</p>
+    </div>
+    <div class="service">
+      <span class="num">06</span>
+      <h3>Консультации и сопровождение</h3>
+      <p>Отвечаю на вопросы по учёту и налогам человеческим языком. Доступна в рабочее время по телефону и в мессенджерах.</p>
     </div>
   </div>
 </section>
 
-<!-- ОТЗЫВЫ -->
+<section id="about" class="about">
+  <div class="section-label" style="color:#8fa2c2;">Обо мне</div>
+  <h2 class="section-title">Ивана Васильевна</h2>
+  <div class="rule"></div>
+  <div class="about-grid">
+    <div>
+      <p>
+        Я бухгалтер с более чем двадцатилетним стажем. За эти годы провела учёт
+        для десятков организаций и частных специалистов — от небольших фирм до
+        юридических практик, где точность каждой суммы имеет значение.
+      </p>
+      <p>
+        Мой принцип прост: учёт должен быть не просто «сданным», а понятным.
+        Клиент всегда знает, сколько он платит, за что и что происходит с его
+        документами. Никаких сюрпризов в последний день квартала.
+      </p>
+      <p>
+        Юристы и адвокаты выбирают меня, потому что я понимаю специфику их работы:
+        как учитывать гонорары, как оформлять соглашения с доверителями, как
+        безопасно вести банковские операции по делам клиентов.
+      </p>
+    </div>
+    <ul class="facts">
+      <li><span>Лет в профессии</span><span class="fact-num">20+</span></li>
+      <li><span>Организаций на сопровождении</span><span class="fact-num">30+</span></li>
+      <li><span>Штрафов за просрочку отчётности</span><span class="fact-num">0</span></li>
+      <li><span>Успешно пройденных проверок</span><span class="fact-num">40+</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Почему выбирают меня</div>
+  <h2 class="section-title">Три причины доверить мне учёт</h2>
+  <div class="rule"></div>
+  <div class="reasons">
+    <div class="reason">
+      <h3>Надёжность, проверенная сроком</h3>
+      <p>Со мной работают годами. Ни одной просроченной отчётности, ни одной пени по моей вине — это можно подтвердить.</p>
+    </div>
+    <div class="reason">
+      <h3>Понимание специфики юристов</h3>
+      <p>Я знаю, как устроена юридическая практика изнутри. Не нужно объяснять, что такое гонорар успеха или удержание средств клиента.</p>
+    </div>
+    <div class="reason">
+      <h3>Прямота и порядок</h3>
+      <p>Говорю как есть: что можно, чего нельзя и сколько это стоит. Фиксированная плата, прозрачные отчёты, никаких скрытых часов.</p>
+    </div>
+  </div>
+</section>
+
 <section id="reviews">
-  <div class="wrap">
-    <h2 class="sec-title">Отзывы</h2>
-    <p class="sec-sub">Что говорят юридические организации, с которыми я работаю.</p>
-    <div class="reviews">
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <blockquote>«Ивана Васильевна провела аудит перед нашей сделкой и нашла риски, на которые не обратил внимания предыдущий бухгалтер. Отчёт — образец аккуратности, по делу и по срокам.»</blockquote>
-        <div class="who"><b>ООО «Гарант и Партнёры»</b>юридическая компания, Самара</div>
-      </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <blockquote>«С третьего года работаем по налоговому сопровождению. Ни одной просрочки, ни одного вопроса от ФНС. Для нас это главное в бухгалтере.»</blockquote>
-        <div class="who"><b>ООО «Вест-Аудит»</b>консалтинговая организация</div>
-      </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <blockquote>«Постановка учёта с нуля — задача, которую нам решили за месяц. Все регламенты, документы и отчётность — под ключ. Рекомендую коллегам из юриспруденции.»</blockquote>
-        <div class="who"><b>АБ «Право и Факт»</b>адвокатское бюро</div>
-      </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <blockquote>«Готовила нас к камеральной проверке. Прошли без доначислений — впервые за пять лет. Чёткая, спокойная и предельно компетентная работа.»</blockquote>
-        <div class="who"><b>ООО «Сфера-Юрист»</b>юридические услуги</div>
-      </div>
-
-    </div>
+  <div class="section-label">Отзывы</div>
+  <h2 class="section-title">Что говорят клиенты</h2>
+  <div class="rule"></div>
+  <div class="quote">
+    <p>«Ивана Васильевна ведёт наш учёт четвёртый год. За это время — ни одной ошибки в отчётности. Все проверки проходят спокойно, потому что мы знаем: документы в порядке».</p>
+    <div class="author">Директор юридической компании</div>
+  </div>
+  <div class="quote">
+    <p>«Как частнопрактикующий юрист я долго искала бухгалтера, который понимает специфику гонораров. Нашла. Теперь учёт — не моя головная боль».</p>
+    <div class="author">Адвокат, частная практика</div>
+  </div>
+  <div class="quote">
+    <p>«Самое ценное — предсказуемость. Каждый месяц ровно в срок получаю отчётность и понятный ответ на любой вопрос. Рекомендую коллегам».</p>
+    <div class="author">Управляющий партнёр юрфирмы</div>
+  </div>
+  <div class="quote">
+    <p>«Переход к Иване Васильевне занял два дня — сама забрала документы у прежнего бухгалтера и всё наладила. Первый раз за пять лет сдаю отчётность без нервов».</p>
+    <div class="author">Юрист, ООО «Правовой стандарт»</div>
   </div>
 </section>
 
-<!-- КОНТАКТЫ -->
-<section class="alt" id="contacts">
-  <div class="wrap">
-    <h2 class="sec-title">Контакты</h2>
-    <p class="sec-sub">На сайте — только контакты. Обсудим вашу задачу напрямую, без форм и посредников.</p>
-    <div class="contact-grid">
-      <div class="c-box">
-        <h3>Телефон</h3>
-        <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
-        <small>звонки и сообщения, ежедневно 9:00–19:00</small>
+<section id="contact" class="contact">
+  <div class="section-label" style="color:#8fa2c2;">Контакты</div>
+  <h2 class="section-title">Обсудим ваши задачи</h2>
+  <div class="rule"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item">
+        <strong>Телефон</strong>
+        <a href="tel:+70000000000">+7 (___) ___-__-__</a>
       </div>
-      <div class="c-box">
-        <h3>E-mail</h3>
-        <p><a href="mailto:ivana.accounting@mail.ru">ivana.accounting@mail.ru</a></p>
-        <small>для документов и запросов на аудит</small>
+      <div class="contact-item">
+        <strong>Почта</strong>
+        <a href="mailto:buh@primer.ru">buh@primer.ru</a>
       </div>
-      <div class="c-box">
-        <h3>Мессенджер</h3>
-        <p><a href="https://t.me/ivanavasilievna">Telegram</a></p>
-        <small>быстрая связь и обмен файлами</small>
+      <div class="contact-item">
+        <strong>Мессенджеры</strong>
+        Telegram и WhatsApp по номеру телефона
+      </div>
+      <div class="contact-item">
+        <strong>Часы работы</strong>
+        Пн–Пт, с 9:00 до 18:00
+      </div>
+      <div class="contact-item">
+        <strong>Первичная консультация</strong>
+        Бесплатно, по телефону или онлайн
       </div>
     </div>
-    <p class="contact-cta">Ивана Васильевна — частная практика, работа с юридическими организациями по договору.</p>
+    <div>
+      <form onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#fff;padding:10px 0;\'>Спасибо! Я свяжусь с вами в ближайшее время.</p>';">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон или e-mail" required>
+        <textarea rows="4" placeholder="Коротко о задаче: какая у вас практика, что нужно вести"></textarea>
+        <button type="submit">Написать мне</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <div class="logo">Ивана <span>Васильевна</span></div>
-    <p>Аудит и бухгалтерское сопровождение юридических лиц · © 2026</p>
-  </div>
+  © Ивана Васильевна — бухгалтерское сопровождение · Порядок в цифрах, порядок в делах
 </footer>
 
 </body>
